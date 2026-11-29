@@ -2,7 +2,7 @@
  * Certify: admin dashboard (plain JavaScript, no build step).
  *
  * Talks straight to Supabase from the browser:
- *   - Auth (email + password) for admins
+ *   - Auth (email + password) for admins, including a "Forgot password?" email reset
  *   - Tables exams / attempts / events: row level security lets each admin see ONLY their own rows
  *   - Functions admin_unlock / admin_release for the two actions that change a student's attempt
  * Everything a student typed (names, details) is untrusted: it is always escaped before it is shown.
@@ -172,6 +172,7 @@
         <label>Email<input id="email" type="email" autocomplete="username"></label>
         <label>Password<input id="password" type="password" autocomplete="current-password"></label>
         <div class="row"><button class="btn" id="signin">Sign in</button><button class="btn secondary" id="signup">Create an account</button></div>
+        <p class="note"><button class="linkbtn" id="forgot" type="button">Forgot password?</button></p>
         <p class="msg ${kind || ""}" id="msg">${esc(message || "")}</p>
       </div>`, false);
 
@@ -197,7 +198,71 @@
     }
     $("#signin").addEventListener("click", () => go("signin"));
     $("#signup").addEventListener("click", () => go("signup"));
+    $("#forgot").addEventListener("click", () => viewForgot("", "", $("#email").value.trim()));
     $("#password").addEventListener("keydown", (e) => { if (e.key === "Enter") go("signin"); });
+  }
+
+  /* Step 1: ask Supabase to email a reset link */
+  function viewForgot(message, kind, prefill) {
+    shell(`
+      <div class="card narrow">
+        <h1>Reset your password</h1>
+        <p class="muted">Enter your admin email and we will send you a link to choose a new password.</p>
+        <label>Email<input id="email" type="email" autocomplete="username" value="${esc(prefill || "")}"></label>
+        <div class="row"><button class="btn" id="send">Send reset link</button><button class="btn ghost" id="back">Back to sign in</button></div>
+        <p class="msg ${kind || ""}" id="msg">${esc(message || "")}</p>
+      </div>`, false);
+
+    const say = (t, k) => { const m = $("#msg"); m.textContent = t; m.className = "msg " + (k || ""); };
+    async function send() {
+      const email = $("#email").value.trim();
+      if (!email) return say("Enter your email.", "error");
+      $("#send").disabled = true; say("Sending...");
+      try {
+        // The link in the email brings the admin back to this page (the address must be allowed in Supabase).
+        await authCall("recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { email });
+        say("If an account exists for that email, a reset link is on its way. Check your spam folder too.", "ok");
+      } catch (e) { say(e.message, "error"); }
+      $("#send").disabled = false;
+    }
+    $("#send").addEventListener("click", send);
+    $("#email").addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+    $("#back").addEventListener("click", () => viewAuth());
+  }
+
+  /* Step 2: the admin clicked the emailed link, so they choose a new password */
+  function viewReset(message, kind) {
+    shell(`
+      <div class="card narrow">
+        <h1>Choose a new password</h1>
+        <label>New password<input id="pw1" type="password" autocomplete="new-password"></label>
+        <label>Confirm password<input id="pw2" type="password" autocomplete="new-password"></label>
+        <div class="row"><button class="btn" id="save">Save password</button></div>
+        <p class="msg ${kind || ""}" id="msg">${esc(message || "")}</p>
+      </div>`, false);
+
+    const say = (t, k) => { const m = $("#msg"); m.textContent = t; m.className = "msg " + (k || ""); };
+    async function save() {
+      const a = $("#pw1").value, b = $("#pw2").value;
+      if (a.length < 6) return say("Use a password of at least 6 characters.", "error");
+      if (a !== b) return say("The two passwords do not match.", "error");
+      $("#save").disabled = true; say("Saving...");
+      try {
+        const res = await fetch(`${CFG.SUPABASE_URL}/auth/v1/user`, {
+          method: "PUT",
+          headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + recovery.access_token, "Content-Type": "application/json" },
+          body: JSON.stringify({ password: a })
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(j.msg || j.error_description || j.message || "Request failed (" + res.status + ")");
+        setSession({ access_token: recovery.access_token, refresh_token: recovery.refresh_token, expires_in: recovery.expires_in, user: j });
+        recovery = null;
+        location.hash = "#/";
+        route();
+      } catch (e) { say(e.message, "error"); $("#save").disabled = false; }
+    }
+    $("#save").addEventListener("click", save);
+    $("#pw2").addEventListener("keydown", (e) => { if (e.key === "Enter") save(); });
   }
 
   function viewError(err) {
@@ -429,9 +494,24 @@
 
   /* -------------------------------------------------------------------- router */
 
+  let recovery = null;   // set when the admin arrives from a password-reset email
+  let linkError = "";
+
+  function captureRecoveryLink() {
+    const h = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (h.get("type") === "recovery" && h.get("access_token")) {
+      recovery = { access_token: h.get("access_token"), refresh_token: h.get("refresh_token"), expires_in: h.get("expires_in") };
+    } else if (h.get("error")) {
+      linkError = "That reset link has expired or was already used. Request a new one.";
+    } else return;
+    history.replaceState(null, "", location.pathname + location.search); // keep the tokens out of the address bar
+  }
+
   async function route() {
     stopPolling();
     if (!configured()) return viewSetup();
+    if (recovery) return viewReset();
+    if (linkError) { const m = linkError; linkError = ""; return viewForgot(m, "error"); }
     if (!session) return viewAuth();
     const m = location.hash.match(/^#\/exam\/([0-9a-f-]{36})$/i);
     try { if (m) await viewExam(m[1]); else await viewExams(); }
@@ -439,5 +519,6 @@
   }
 
   window.addEventListener("hashchange", route);
+  captureRecoveryLink();
   route();
 })();
