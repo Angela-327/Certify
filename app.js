@@ -1,5 +1,5 @@
 /**
- * Certification Monitor: admin dashboard (plain JavaScript, no build step).
+ * Certify: admin dashboard (plain JavaScript, no build step).
  *
  * Talks straight to Supabase from the browser:
  *   - Auth (email + password) for admins
@@ -150,7 +150,7 @@
   function shell(content, showUser = true) {
     app.innerHTML = `
       <header class="top">
-        <div class="brand"><a href="#/">Certification Monitor</a></div>
+        <div class="brand"><a href="#/">Certify</a></div>
         <div class="who">${showUser && session ? `<span>${esc(session.email)}</span><button class="btn small ghost" id="signout">Sign out</button>` : ""}</div>
       </header>
       <main>${content}</main>`;
