@@ -1,0 +1,28 @@
+[33m87633a3[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m paster color
+ style.css | 18 [32m+++++++++[m[31m---------[m
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+[33m30e879c[m Change background color
+ style.css | 10 [32m+++++[m[31m-----[m
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+[33m537a24d[m updated Ui
+ style.css | 42 [32m++++++++++++[m[31m------------------------------[m
+ 1 file changed, 12 insertions(+), 30 deletions(-)
+[33m9982808[m Rename to Certify and apply new color palette
+ app.js     |  4 [32m++[m[31m--[m
+ index.html |  2 [32m+[m[31m-[m
+ style.css  | 20 [32m++++++++++++++++++++[m
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+[33m8fdfe9f[m updated ui color
+ app.js    | 34 [32m+++++++++++++++++[m[31m-----------------[m
+ style.css | 36 [32m+++++++++++++++++++[m[31m-----------------[m
+ 2 files changed, 36 insertions(+), 34 deletions(-)
+[33m9701736[m fixed the config.js
+ config.js | 4 [32m++[m[31m--[m
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+[33m4ba4056[m first commit
+ app.js      | 443 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ config.js   |   6 [32m+[m
+ index.html  |  14 [32m++[m
+ style.css   |  74 [32m++++++++++[m
+ vercel.json |  13 [32m++[m
+ 5 files changed, 550 insertions(+)
