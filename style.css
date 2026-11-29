@@ -1,17 +1,11 @@
 :root {
-<<<<<<< HEAD
-  /* Palette: #364F6B navy, #3FC1C9 teal, #F5F5F5 light gray, #FC5185 pink */
-  --bg: #F5F5F5; --card: #FFFFFF; --ink: #1F2F42; --muted: #536A82; --line: #DDE3E9;
-  --accent: #364F6B; --accent-soft: #E3EAF1; --accent-ink: #364F6B; --warn: #B7791F; --warn-bg: #FBEBCB;
-  --danger: #D63768; --danger-bg: #FFE3EC; --ok: #3FC1C9; --ok-ink: #187A80; --ok-bg: #D8F3F5;
-  --neutral-bg: #E6EAEF; --pink: #FC5185;
-=======
-  /* Palette: #724319 brown, #D88180 rose, #F7B1B0 blush, #FEEAC7 cream, #CAD182 sage */
-  --bg: #FEEAC7; --card: #FFF9EE; --ink: #3A2210; --muted: #7A5232; --line: #EBCF9E;
-  --accent: #724319; --accent-soft: #F7B1B0; --accent-ink: #5A3412; --warn: #B7791F; --warn-bg: #F5D9A0;
-  --danger: #A82A2A; --danger-bg: #FBD3D0; --ok: #CAD182; --ok-ink: #4A5018; --ok-bg: #CAD182;
-  --neutral-bg: #F0DAB0; --pink: #D88180;
->>>>>>> 07a3c8f (Rename to Certify and apply new color palette)
+  /* Palette: #FFF5E4 cream, #FFE3E1 blush, #FFD1D1 pink, #FF9494 coral */
+  --bg: #FFF5E4; --card: #FFFDF9; --ink: #3D1F1F; --muted: #805454; --line: #FFD1D1;
+  --accent: #FF9494; --on-accent: #3D1515; --accent-soft: #FFE3E1; --accent-ink: #7A2A2A;
+  --warn: #A3580A; --warn-bg: #FFE2A8;
+  --danger: #B3261E; --danger-bg: #FFD1D1;
+  --ok: #BFE6BE; --ok-ink: #1F5B2E; --ok-bg: #D4EDD3;
+  --neutral-bg: #F1E6D6;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -33,21 +27,17 @@ input[type=text], input[type=email], input[type=password], input[type=number], s
 }
 label.check { display: flex; gap: 8px; align-items: center; font-weight: 500; }
 label.check input { width: auto; margin: 0; }
-input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 16px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .row.between { justify-content: space-between; }
-.btn { padding: 9px 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; color: #fff; background: var(--accent); cursor: pointer; }
+.btn { padding: 9px 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; color: var(--on-accent); background: var(--accent); cursor: pointer; }
 .btn:hover { filter: brightness(1.08); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn.secondary { background: var(--accent-soft); color: var(--accent-ink); }
 .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
 .btn.danger { background: var(--danger-bg); color: var(--danger); }
-<<<<<<< HEAD
-.btn.ok { background: var(--ok); color: #10202E; }
-=======
-.btn.ok { background: var(--ok); color: #2E3310; }
->>>>>>> 07a3c8f (Rename to Certify and apply new color palette)
+.btn.ok { background: var(--ok); color: var(--ok-ink); }
 .btn.small { padding: 4px 10px; font-size: 13px; border-radius: 7px; }
 .msg { min-height: 20px; margin: 8px 0 0; font-size: 14px; }
 .msg.error { color: var(--danger); } .msg.ok { color: var(--ok-ink); }
@@ -65,11 +55,7 @@ input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px 
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-<<<<<<< HEAD
-tr.locked td { background: #FFF0F4; }
-=======
-tr.locked td { background: #FCE4E2; }
->>>>>>> 07a3c8f (Rename to Certify and apply new color palette)
+tr.locked td { background: #FFE3E1; }
 td.actions { white-space: nowrap; text-align: right; }
 td.actions .btn { margin-left: 4px; }
 .pips { display: inline-flex; gap: 4px; vertical-align: middle; }
@@ -80,11 +66,7 @@ td.actions .btn { margin-left: 4px; }
 .score.fine { color: var(--ok-ink); } .score.look { color: var(--warn); } .score.review { color: var(--danger); }
 .flag { color: var(--warn); font-weight: 600; }
 details.card summary { cursor: pointer; font-weight: 700; }
-<<<<<<< HEAD
-.modal-bg { position: fixed; inset: 0; background: rgba(31,47,66,.5); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
-=======
-.modal-bg { position: fixed; inset: 0; background: rgba(58,34,16,.5); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
->>>>>>> 07a3c8f (Rename to Certify and apply new color palette)
+.modal-bg { position: fixed; inset: 0; background: rgba(61,31,31,.5); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
 .modal { background: var(--card); border-radius: 14px; max-width: 640px; width: 100%; max-height: 85vh; overflow: auto; padding: 20px; }
 .timeline { list-style: none; margin: 12px 0 0; padding: 0; }
 .timeline li { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
