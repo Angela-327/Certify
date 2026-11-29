@@ -1,11 +1,11 @@
 :root {
-  /* Palette: #FF9494 coral on soft warm-gray backgrounds */
-  --bg: #EFE6E1; --card: #F8F3F0; --ink: #3D1F1F; --muted: #805454; --line: #E2CAC6;
-  --accent: #FF9494; --on-accent: #3D1515; --accent-soft: #F6DFDC; --accent-ink: #7A2A2A;
-  --warn: #A3580A; --warn-bg: #FFE2A8;
-  --danger: #B3261E; --danger-bg: #FFD1D1;
-  --ok: #BFE6BE; --ok-ink: #1F5B2E; --ok-bg: #D4EDD3;
-  --neutral-bg: #E6DBD3;
+  /* Palette: #FFD6E0 pink, #FFEFCF cream, #D4F0F0 mint, #BAE1FF sky, #CDB4DB lavender */
+  --bg: #E9EEF5; --card: #F7F8FB; --ink: #2E2A3B; --muted: #6A6280; --line: #D9D2E3;
+  --accent: #CDB4DB; --on-accent: #2E2238; --accent-soft: #E3EEF9; --accent-ink: #5B3F73;
+  --warn: #A3580A; --warn-bg: #FFEFCF;
+  --danger: #B0244A; --danger-bg: #FFD6E0;
+  --ok: #BFE8E8; --ok-ink: #1D5F5F; --ok-bg: #D4F0F0;
+  --neutral-bg: #E4E3EA;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -55,7 +55,7 @@ input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px 
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-tr.locked td { background: #F6DFDC; }
+tr.locked td { background: #FFE9EE; }
 td.actions { white-space: nowrap; text-align: right; }
 td.actions .btn { margin-left: 4px; }
 .pips { display: inline-flex; gap: 4px; vertical-align: middle; }
@@ -66,7 +66,7 @@ td.actions .btn { margin-left: 4px; }
 .score.fine { color: var(--ok-ink); } .score.look { color: var(--warn); } .score.review { color: var(--danger); }
 .flag { color: var(--warn); font-weight: 600; }
 details.card summary { cursor: pointer; font-weight: 700; }
-.modal-bg { position: fixed; inset: 0; background: rgba(61,31,31,.5); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+.modal-bg { position: fixed; inset: 0; background: rgba(46,42,59,.5); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
 .modal { background: var(--card); border-radius: 14px; max-width: 640px; width: 100%; max-height: 85vh; overflow: auto; padding: 20px; }
 .timeline { list-style: none; margin: 12px 0 0; padding: 0; }
 .timeline li { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
