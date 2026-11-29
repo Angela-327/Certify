@@ -1,11 +1,11 @@
 :root {
-  /* Palette: #FFF5E4 cream, #FFE3E1 blush, #FFD1D1 pink, #FF9494 coral */
-  --bg: #FFF5E4; --card: #FFFDF9; --ink: #3D1F1F; --muted: #805454; --line: #FFD1D1;
-  --accent: #FF9494; --on-accent: #3D1515; --accent-soft: #FFE3E1; --accent-ink: #7A2A2A;
+  /* Palette: #FF9494 coral on soft warm-gray backgrounds */
+  --bg: #EFE6E1; --card: #F8F3F0; --ink: #3D1F1F; --muted: #805454; --line: #E2CAC6;
+  --accent: #FF9494; --on-accent: #3D1515; --accent-soft: #F6DFDC; --accent-ink: #7A2A2A;
   --warn: #A3580A; --warn-bg: #FFE2A8;
   --danger: #B3261E; --danger-bg: #FFD1D1;
   --ok: #BFE6BE; --ok-ink: #1F5B2E; --ok-bg: #D4EDD3;
-  --neutral-bg: #F1E6D6;
+  --neutral-bg: #E6DBD3;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -55,7 +55,7 @@ input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px 
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-tr.locked td { background: #FFE3E1; }
+tr.locked td { background: #F6DFDC; }
 td.actions { white-space: nowrap; text-align: right; }
 td.actions .btn { margin-left: 4px; }
 .pips { display: inline-flex; gap: 4px; vertical-align: middle; }
